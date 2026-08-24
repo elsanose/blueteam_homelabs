@@ -17,6 +17,10 @@ detecting it.
 > you explicitly pass `--i-am-authorized`. Never point this at production or
 > shared OT.
 
+> 📄 **Full instructor/student lab guide:** [`LAB_GUIDE.md`](./LAB_GUIDE.md)
+> (also as [`LAB_GUIDE.pdf`](./LAB_GUIDE.pdf)) — Sections 0–13 in the same format
+> as the original Scenario 11 guide, adapted to this scripted/scheduler edition.
+
 ## Why a script + scheduler (vs. `tcpreplay`)
 
 The lab guide's "one technical gotcha" applies here too: plain `tcpreplay`
