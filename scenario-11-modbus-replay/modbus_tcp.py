@@ -107,6 +107,25 @@ def recv_frame(sock: socket.socket):
     return tid, uid, body
 
 
+def iter_frames(buf: bytes):
+    """Yield (transaction_id, unit_id, pdu) for each Modbus/TCP frame in buf.
+
+    A single TCP payload can carry one or more length-prefixed MBAP frames.
+    Used to parse raw ``tcp.payload`` bytes pulled from tshark/a pcap without
+    depending on Wireshark's per-version Modbus field names.
+    """
+    i, n = 0, len(buf)
+    while i + 7 <= n:
+        tid, pid, length, uid = struct.unpack(">HHHB", buf[i:i + 7])
+        if pid != 0 or length < 1:
+            break
+        frame_end = i + 6 + length  # 6 header bytes before the unit id + length
+        if frame_end > n:
+            break
+        yield tid, uid, buf[i + 7:frame_end]
+        i = frame_end
+
+
 def decode_write_pdu(pdu: bytes):
     """Decode a write PDU into a human dict, or None if it is not a write.
 
