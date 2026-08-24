@@ -150,3 +150,7 @@ Blog post: https://www.sans.org/blog/becoming-an-all-around-defender-building-an
 ## Other
 
 * [Apache NiFi]() - An easy to use, powerful, and reliable system to process and distribute data.
+
+## Hands-On Lab Scenarios
+
+* [Scenario 11 — Modbus/TCP Replay Attack](./scenario-11-modbus-replay/) - A self-contained, scripted demonstration of a Modbus/TCP replay attack on water-transmission valves. Includes a simulated PLC (valve/tank), a scheduled replay tool, a legitimate HMI baseline client, and a blue-team detector — runs end-to-end on one machine with the Python standard library, and can be pointed at a real lab PLC. For authorized, isolated ICS/OT training labs only.
