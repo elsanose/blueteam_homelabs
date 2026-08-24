@@ -1,0 +1,6 @@
+# Core demo (plc_valve_sim, replay_attack, replay_detector, hmi_client) uses
+# only the Python standard library -- nothing to install.
+#
+# Optional: enables replay_attack.py --pcap (extract the captured write from a
+# real Wireshark/tshark capture instead of passing --func/--address/--value).
+scapy>=2.5.0
